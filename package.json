@@ -1,0 +1,15 @@
+{
+  "name": "andamento-servidor-integracao",
+  "version": "1.0.0",
+  "description": "Servidor de integracao com a API DataJud do CNJ - monitora andamentos processuais",
+  "main": "servidor-datajud.js",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node servidor-datajud.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}
