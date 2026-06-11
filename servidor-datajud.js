@@ -157,6 +157,35 @@ app.use((req, res, next) => {
   next();
 });
 
+// Página inicial (status) — evita o "Cannot GET /"
+app.get("/", (req, res) => {
+  res.send(`<!DOCTYPE html><html lang="pt-br"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Andamento — Servidor</title>
+<style>
+  body{font-family:system-ui,Arial,sans-serif;background:#16243f;color:#fff;display:grid;place-items:center;min-height:100vh;margin:0;padding:24px}
+  .card{background:#1f3a5f;border-radius:16px;padding:32px 36px;max-width:520px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+  h1{margin:0 0 6px;font-size:22px}
+  .ok{display:inline-block;background:#1c7d4d;color:#fff;font-size:13px;font-weight:600;padding:4px 12px;border-radius:20px;margin-bottom:18px}
+  p{color:#c7d2e2;line-height:1.55;font-size:14px}
+  code{background:rgba(255,255,255,.12);padding:2px 7px;border-radius:6px;font-size:13px}
+  a{color:#9ec1ff}
+  ul{padding-left:18px;color:#c7d2e2;font-size:14px;line-height:1.7}
+</style></head><body>
+<div class="card">
+  <div class="ok">● Servidor no ar</div>
+  <h1>Andamento — Servidor DataJud</h1>
+  <p>Este é o servidor de integração. Ele não tem uma página de site; responde nos endereços abaixo:</p>
+  <ul>
+    <li><a href="/testar">/testar</a> — testa a conexão com o CNJ</li>
+    <li><code>GET /processos</code> — lista os processos monitorados</li>
+    <li><code>POST /processos</code> — cadastra um processo</li>
+    <li><code>POST /verificar-agora</code> — força uma verificação</li>
+  </ul>
+  <p>Se você está vendo esta página, o deploy funcionou. ✓</p>
+</div></body></html>`);
+});
+
 // Listar processos
 app.get("/processos", (req, res) => res.json(carregar()));
 
